@@ -53,7 +53,7 @@ When `COOLIFY_USE_BASE_IMAGE=true` (default):
 - Automatically selects `-node` variant if `package.json` exists
 
 When `COOLIFY_USE_BASE_IMAGE=false`:
-- Builds from `php:x.x-fpm-bookworm` directly
+- Builds from `php:x.x-fpm-trixie` directly
 - Build time: ~12 minutes
 - Use this if you need custom PHP extensions
 
