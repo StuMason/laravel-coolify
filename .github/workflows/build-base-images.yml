@@ -20,6 +20,12 @@ on:
     paths:
       - 'docker/base/**'
       - '.github/workflows/build-base-images.yml'
+  # PRs that touch the base images build them (no push) so a broken Dockerfile
+  # fails review instead of failing the next production deploy.
+  pull_request:
+    paths:
+      - 'docker/base/**'
+      - '.github/workflows/build-base-images.yml'
   schedule:
     # Fortnightly at 2am UTC (1st & 15th) for security patches. Nightly rebuilds
     # of 12 multi-arch base images were burning ~3,000 Actions minutes/month for
@@ -86,6 +92,7 @@ jobs:
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
       - name: Log in to Container Registry
+        if: github.event_name != 'pull_request'
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ${{ env.REGISTRY }}
@@ -98,7 +105,7 @@ jobs:
           context: docker/base
           file: docker/base/${{ matrix.variant.dockerfile }}
           platforms: ${{ matrix.arch.platform }}
-          push: true
+          push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ matrix.variant.tag }}-${{ matrix.arch.suffix }}
           cache-from: type=gha,scope=${{ matrix.variant.tag }}-${{ matrix.arch.suffix }}
           # mode=min: these are single-stage images, so there are no intermediate
@@ -112,6 +119,7 @@ jobs:
   # ===========================================================================
   manifest:
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: read

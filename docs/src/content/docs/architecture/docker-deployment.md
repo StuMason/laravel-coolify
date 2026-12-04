@@ -66,7 +66,7 @@ If you need custom PHP extensions or want full control:
 COOLIFY_USE_BASE_IMAGE=false
 ```
 
-This generates a Dockerfile that builds from `php:x.x-fpm-bookworm` directly.
+This generates a Dockerfile that builds from `php:x.x-fpm-trixie` directly.
 
 ## Container Startup
 

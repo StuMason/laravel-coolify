@@ -116,7 +116,7 @@ describe('DockerGenerator from scratch', function () {
         $generator->detect();
         $content = $generator->generateDockerfile();
 
-        expect($content)->toContain('FROM php:8.4-fpm-bookworm AS production');
+        expect($content)->toContain('FROM php:8.4-fpm-trixie AS production');
         expect($content)->toContain('Building from scratch');
     });
 
@@ -128,7 +128,7 @@ describe('DockerGenerator from scratch', function () {
         $generator->detect();
         $content = $generator->generateDockerfile();
 
-        expect($content)->toContain('FROM php:8.3-fpm-bookworm AS production');
+        expect($content)->toContain('FROM php:8.3-fpm-trixie AS production');
     });
 
     it('includes PHP extension installation when building from scratch', function () {

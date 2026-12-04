@@ -50,7 +50,7 @@ When `coolify.docker.use_base_image` is `true` (default), the generated Dockerfi
 
 ```dockerfile
 # Instead of this (slow):
-FROM php:8.4-fpm-bookworm
+FROM php:8.4-fpm-trixie
 RUN apt-get update && apt-get install -y ...  # 2-3 min
 RUN docker-php-ext-install ...                 # 2-3 min
 RUN pecl install redis ...                     # 1 min
@@ -80,13 +80,13 @@ If you need to customize the base image or use a different PHP configuration:
 COOLIFY_USE_BASE_IMAGE=false
 ```
 
-This will generate a Dockerfile that builds from `php:x.x-fpm-bookworm` directly.
+This will generate a Dockerfile that builds from `php:x.x-fpm-trixie` directly.
 
 ## Security
 
 Base images are rebuilt **nightly** via GitHub Actions to include the latest security patches. Each build:
 
-1. Pulls the latest `php:x.x-fpm-bookworm` image
+1. Pulls the latest `php:x.x-fpm-trixie` image
 2. Rebuilds with updated system packages
 3. Pushes to GHCR with the same tag
 

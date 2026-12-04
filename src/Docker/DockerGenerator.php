@@ -286,7 +286,7 @@ RUN composer install \\
 # ============================================
 # Building from scratch - this takes longer but allows full customization.
 # To use pre-built base images instead, set COOLIFY_USE_BASE_IMAGE=true
-FROM php:{$phpVersion}-fpm-bookworm AS production
+FROM php:{$phpVersion}-fpm-trixie AS production
 
 LABEL maintainer="Laravel Coolify" \\
       description="Laravel application deployed via Coolify"
